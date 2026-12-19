@@ -3,223 +3,27 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#0a0c10" />
-  <title>燧石启动器 Chert Launcher — 重新定义 Minecraft 启动体验</title>
-  <meta name="description" content="燧石启动器（Chert Launcher）由 RLRS Studio 出品。自带 P2P 打洞联机、自愈 HUD、3D 皮肤渲染与四套独立 UI 的硬核 Minecraft 启动器。" />
-  <link rel="icon" href="/favicon.ico" type="image/x-icon" />
-  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-  <link rel="stylesheet" href="/css/style.css" />
+  <title>燧石启动器官网已并入 RLRS Studio 工作室站</title>
+  <meta name="robots" content="noindex" />
+  <link rel="canonical" href="https://remix-laser-raising-studio.github.io/chert/" />
+  <meta http-equiv="refresh" content="0; url=https://remix-laser-raising-studio.github.io/chert/" />
   <style>
-    /* 数据看板 */
-    .stats-row { display: flex; justify-content: center; gap: 40px; flex-wrap: wrap; padding: 30px 20px; border-bottom: 1px solid var(--border); background: rgba(255, 255, 255, 0.02); margin-bottom: 40px; }
-    .stat-item { text-align: center; }
-    .stat-item .num { font-size: 36px; font-weight: 800; color: var(--accent); line-height: 1.2; }
-    .stat-item .label { font-size: 13px; color: var(--muted); margin-top: 4px; }
-    
-    /* Bento Grid */
-    .bento-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 20px; }
-    .bento-card { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 24px; display: flex; flex-direction: column; position: relative; overflow: hidden; transition: transform 0.2s, border-color 0.2s; }
-    .bento-card:hover { transform: translateY(-2px); border-color: var(--accent); }
-    .bento-card .ico { width: 40px; height: 40px; border-radius: 10px; background: rgba(33, 150, 243, 0.1); color: var(--accent); display: flex; align-items: center; justify-content: center; margin-bottom: 16px; }
-    .bento-card h3 { font-size: 18px; margin-bottom: 8px; font-weight: 700; }
-    .bento-card p { font-size: 14px; color: var(--text-2); line-height: 1.6; margin-bottom: 16px; flex-grow: 1; }
-    .bento-card .tags { margin-top: auto; display: flex; flex-wrap: wrap; gap: 6px; }
-    .bento-card .tags span { font-size: 11px; padding: 2px 8px; background: rgba(255, 255, 255, 0.05); border-radius: 4px; color: var(--muted); }
-    .bento-card.wide { grid-column: span 2; }
-    @media (max-width: 900px) { .bento-grid { grid-template-columns: 1fr; } .bento-card.wide { grid-column: span 1; } }
-
-    /* 时间线 */
-    .timeline { position: relative; max-width: 800px; margin: 40px auto 0; padding-left: 30px; border-left: 2px solid var(--border); }
-    .timeline-item { position: relative; margin-bottom: 24px; }
-    .timeline-item::before { content: ""; position: absolute; left: -36px; top: 4px; width: 10px; height: 10px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 10px var(--accent); }
-    .timeline-item .date { font-size: 12px; color: var(--accent); font-family: var(--mono); margin-bottom: 4px; }
-    .timeline-item h4 { margin: 0 0 6px; font-size: 15px; color: var(--text); }
-    .timeline-item p { margin: 0; font-size: 13px; color: var(--muted); }
-
-    .dl-mirror{display:block;margin-top:8px;text-align:center;font-size:12.5px;color:var(--text-2);text-decoration:none;opacity:.85;transition:color .15s,opacity .15s}
-    .dl-mirror:hover{color:var(--accent);opacity:1}
-    .dl-card .btn-primary{margin-top:14px}
+    html{background:#07090f;color:#e6ebf5;font-family:"Segoe UI","Microsoft YaHei",system-ui,sans-serif}
+    body{min-height:100vh;display:grid;place-items:center;margin:0;padding:24px}
+    main{max-width:560px;border:1px solid rgba(255,255,255,.1);border-radius:16px;padding:26px 28px;background:rgba(17,20,28,.85)}
+    h1{font-size:20px;margin:0 0 10px}
+    p{font-size:14px;line-height:1.75;color:#a8aebc;margin:8px 0}
+    a{color:#4f8cff}
+    .btn{display:inline-block;margin-top:14px;padding:10px 18px;border-radius:10px;background:#4f8cff;color:#07101f;font-weight:600;text-decoration:none}
   </style>
 </head>
-<body data-nav="home">
-  <div class="bg-aurora"><i></i><i></i><i></i></div>
-  <div class="bg-grid"></div>
-  
-  <main class="page">
-    <header class="nav">
-      <div class="container nav-inner">
-        <div class="brand">
-          <img src="/favicon.ico" width="24" height="24" alt="燧石启动器" style="border-radius:5px" />
-          燧石启动器
-        </div>
-        <nav class="nav-links">
-          <a href="#download">下载</a>
-          <a href="/preview.html">界面预览</a>
-          <a href="#features">硬核特性</a>
-          <a href="#timeline">开发足迹</a>
-          <a href="https://github.com/BingJian-REMIX/Chert-WPF" target="_blank" rel="noopener">GitHub</a>
-        </nav>
-        <div class="nav-right">
-          <a href="https://remix-laser-raising-studio.github.io" target="_blank" rel="noopener" class="btn btn-ghost">工作室官网</a>
-        </div>
-      </div>
-    </header>
-
-    <section class="hero"><div class="container hero-grid">
-      <div>
-        <span class="eyebrow"><span class="dot"></span>稳定版 · 2.5.6 · 2026-09-13</span>
-        <h1>重新定义<br><span class="accent">Minecraft 启动体验</span></h1>
-        <p class="lead">燧石启动器（Chert Launcher）由 RLRS Studio 出品。它不只是启动器，更是自带 P2P 联机、自愈 HUD、3D 皮肤渲染与四套独立 UI 的终极游戏终端。</p>
-        <div class="hero-cta">
-          <a href="#download" class="btn btn-primary btn-lg">⬇ 下载稳定版 2.5.6</a>
-          <a href="/preview.html" class="btn btn-ghost btn-lg">界面预览</a>
-        </div>
-      </div>
-      <div class="window">
-        <div class="window-bar"><i></i><i></i><i></i><span>Chert Launcher.exe</span></div>
-        <div class="window-body">
-          <div style="display:flex;gap:10px;align-items:stretch">
-            <div class="mock-side"><i class="on"></i><i></i><i></i><i></i></div>
-            <div class="mock-main"><i class="m"></i><i class="s"></i><i></i><i class="s"></i><div class="mock-btn"></div></div>
-          </div>
-          <i class="mock-line" style="height:10px;border-radius:5px;background:linear-gradient(90deg,var(--card),var(--bg-2),var(--card));background-size:200% 100%;animation:shim 2.2s infinite"></i>
-          <style>@keyframes shim{to{background-position:-200% 0}}</style>
-        </div>
-      </div>
-    </div></section>
-
-    <div class="stats-row">
-      <div class="stat-item"><div class="num">300+</div><div class="label">严苛开发提交</div></div>
-      <div class="stat-item"><div class="num">14.9亿</div><div class="label">AI Token 调优</div></div>
-      <div class="stat-item"><div class="num">4</div><div class="label">独立 UI 设计语言</div></div>
-      <div class="stat-item"><div class="num">6</div><div class="label">Windows 分发形态</div></div>
-    </div>
-
-    <section id="features" class="section"><div class="container">
-      <div class="section-head">
-        <span class="kicker">HARDCORE FEATURES</span>
-        <h2>为什么选择燧石启动器？</h2>
-        <p>从底层网络打洞到像素级 UI 打磨，把「装游戏、修崩溃、管 Mod、调 HUD、联机」收进同一个界面。</p>
-      </div>
-
-      <div class="bento-grid">
-        <div class="bento-card wide">
-          <div class="ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></div>
-          <h3>硬核 P2P 联机与快捷组网</h3>
-          <p>自研 UDP 打洞与 STUN NAT 行为判定，无需公网服务器。更有<strong>「服务器快捷加入」</strong>功能：复用运行中实例，通过 <code>/connect</code> 指令与窗口置顶直接拉人。支持断链检测、不换码重连，打洞失败智能降级。</p>
-          <div class="tags"><span>STUN / UDP 打洞</span><span>/connect 快捷加入</span><span>断线不换码</span></div>
-        </div>
-
-        <div class="bento-card wide">
-          <div class="ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg></div>
-          <h3>不死鸟级 HUD 与多开管理</h3>
-          <p>独立窗口实时显示 FPS / 内存 / CPU。独有<strong>「1s 定时自愈重绑」</strong>与跨进程扫描偏移修正，游戏进程退出或丢失瞬间自动找回。支持多开挂机，<strong>多开时绝不提前释放游戏进程</strong>，后台稳如泰山。</p>
-          <div class="tags"><span>HUD 自愈重绑</span><span>多开进程锁定</span><span>跨进程抓取</span></div>
-        </div>
-
-        <div class="bento-card">
-          <div class="ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
-          <h3>黑匣子崩溃自愈</h3>
-          <p>自动识别异常，非破坏性修复内存与缺失库。异常时能提取聊天记录，导出为染色 TXT/MD 报告。</p>
-          <div class="tags"><span>聊天记录导出</span><span>染色报告</span></div>
-        </div>
-
-        <div class="bento-card">
-          <div class="ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></div>
-          <h3>“老中医”级 Java 兼容</h3>
-          <p>彻底解决旧版 Forge 与原版的崩溃噩梦。自动识别高版本拦截，精准静默下载 Java 8。修复 <code>inheritsFrom</code> 前置缺失导致的退出码 1。</p>
-          <div class="tags"><span>Java 8/21 自动匹配</span><span>前置补全</span></div>
-        </div>
-
-        <div class="bento-card">
-          <div class="ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg></div>
-          <h3>发烧级音乐引擎</h3>
-          <p>聚合六大音源。自带专业 LRC 引擎（二分查找 + 时间偏移修正）。进游戏自动调低音量，剔除所有反人类交互。</p>
-          <div class="tags"><span>歌词精准对齐</span><span>音量联动</span></div>
-        </div>
-
-        <div class="bento-card">
-          <div class="ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="13.5" cy="6.5" r=".5"/><circle cx="17.5" cy="10.5" r=".5"/><circle cx="8.5" cy="7.5" r=".5"/><circle cx="6.5" cy="12.5" r=".5"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/></svg></div>
-          <h3>四套独立 UI 语言</h3>
-          <p>底层重构标准、安卓、毛玻璃（Glass）、动态四套布局。摒弃反人类 Checkbox，全量替换丝滑 Toggle 开关。</p>
-          <div class="tags"><span>真毛玻璃特效</span><span>系统级跟随</span></div>
-        </div>
-      </div>
-    </div></section>
-
-    <section id="timeline" class="section alt"><div class="container">
-      <div class="section-head">
-        <span class="kicker">DEV LOG</span>
-        <h2>那些死磕到底的细节</h2>
-      </div>
-      <div class="timeline">
-        <div class="timeline-item">
-          <div class="date">2026-09-10</div>
-          <h4>死磕 3D 渲染</h4>
-          <p>修复皮肤 180 度旋转与纹理上移，重写底层 ImageBrush ViewportUnits。</p>
-        </div>
-        <div class="timeline-item">
-          <div class="date">2026-09-13</div>
-          <h4>品牌重生：燧石启动器</h4>
-          <p>全面废弃旧称，重构底层代码与图标资源，Chert 正式诞生。</p>
-        </div>
-        <div class="timeline-item">
-          <div class="date">2026-09-20</div>
-          <h4>老中医级兼容修复</h4>
-          <p>解决旧版 Forge 精确匹配 Java 8 问题，彻底告别退出码 1。</p>
-        </div>
-        <div class="timeline-item">
-          <div class="date">2026-10-19</div>
-          <h4>算力铸造的终极形态：2.6.0</h4>
-          <p>仅 2.6.0 单版本便狂烧近 15 亿 Token 进行 Vibe Coding。用 AI 算力硬生生砸出的现代化客户端。</p>
-        </div>
-      </div>
-    </div></section>
-
-    <section id="download" class="section"><div class="container">
-      <div class="section-head"><span class="kicker">DOWNLOAD</span><h2>下载 2.5.6（稳定版）</h2><p>提供自包含与轻量两种 Windows 安装包，均从 CNB Release 直链分发，绿色无捆绑。</p></div>
-      <div class="dl-grid">
-        <div class="dl-card">
-          <h3>自包含合体</h3>
-          <span class="tag">推荐 · 双击即跑</span>
-          <p>GUI（Chert Launcher）+ CLI（chert）全部内置 .NET 10 运行时，解压即用。</p>
-          <span class="dl-meta">Chert-Launcher-2.5.6-win-x64.zip</span>
-          <a href="https://cnb.cool/RLRS-Studio/Chert-WPF/-/releases/download/v2.5.6/Chert-Launcher-2.5.6-win-x64.zip" data-gh="https://github.com/BingJian-REMIX/Chert-WPF/releases/tag/v2.5.6" target="_blank" rel="noopener" class="btn btn-primary" style="justify-content:center;width:100%">⬇ 下载（CNB）</a>
-          <a class="dl-mirror" href="https://github.com/BingJian-REMIX/Chert-WPF/releases/tag/v2.5.6" target="_blank" rel="noopener">或 GitHub 镜像 ↗</a>
-        </div>
-        <div class="dl-card">
-          <h3>轻量合体</h3>
-          <span class="tag">需 .NET 10 运行时</span>
-          <p>GUI + CLI 合体，共享目标机依赖，体积仅约 1 MB。需目标机已安装运行时。</p>
-          <span class="dl-meta">Chert-Light-2.5.6-win-x64.zip</span>
-          <a href="https://cnb.cool/RLRS-Studio/Chert-WPF/-/releases/download/v2.5.6/Chert-Light-2.5.6-win-x64.zip" data-gh="https://github.com/BingJian-REMIX/Chert-WPF/releases/tag/v2.5.6" target="_blank" rel="noopener" class="btn btn-primary" style="justify-content:center;width:100%">⬇ 下载（CNB）</a>
-          <a class="dl-mirror" href="https://github.com/BingJian-REMIX/Chert-WPF/releases/tag/v2.5.6" target="_blank" rel="noopener">或 GitHub 镜像 ↗</a>
-        </div>
-      </div>
-    </div></section>
+<body>
+  <main>
+    <h1>燧石启动器官网已并入 RLRS Studio 工作室站</h1>
+    <p>燧石启动器（Chert Launcher）的官网已并入 RLRS Studio 工作室站，旧域名 chert-launcher.github.io 已停止使用。</p>
+    <p lang="en">Chert Launcher's site has moved to the RLRS Studio site; chert-launcher.github.io is retired.</p>
+    <a class="btn" href="https://remix-laser-raising-studio.github.io/chert/">继续前往 / Continue</a>
   </main>
-
-  <footer><div class="container foot-bottom">
-    <div>© <span id="year"></span> RLRS Studio · 燧石启动器 Chert Launcher</div>
-    <div>
-      <a href="https://github.com/BingJian-REMIX/Chert-WPF" target="_blank" rel="noopener">GitHub</a>
-      &nbsp;·&nbsp;
-      <a href="https://remix-laser-raising-studio.github.io" target="_blank" rel="noopener">工作室官网</a>
-    </div>
-  </div></footer>
-
-  <script>
-    document.getElementById('year').textContent = new Date().getFullYear();
-    // CNB 探活
-    (function () {
-      var links = Array.prototype.slice.call(document.querySelectorAll('a[data-gh]'));
-      if (!links.length) return;
-      var probe = links[0].getAttribute('href');
-      fetch(probe, { method: 'HEAD' }).then(r => {
-        if (!r.ok) { links.forEach(a => { a.href = a.getAttribute('data-gh'); a.textContent = '⬇ 下载（GitHub）'; }); }
-      }).catch(()=>{});
-    })();
-  </script>
-  <script src="/festival-fx.js" defer></script>
+  <script>location.replace("https://remix-laser-raising-studio.github.io/chert/" + location.hash);</script>
 </body>
 </html>
